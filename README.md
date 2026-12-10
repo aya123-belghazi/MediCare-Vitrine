@@ -81,7 +81,7 @@ Le projet associe un **front-end React / TypeScript** et une **API Python** avec
 
 ### 📊 Tableau de bord
 - Indicateurs clés : nombre de patients, rendez-vous du jour, médecins actifs et revenus du mois
-- Graphique des **rendez-vous et revenus** sur 7 mois
+- Graphique d'évolution des rendez-vous et des revenus
 - Répartition des consultations **par spécialité**
 - Recherche globale, notifications et **mode clair / sombre**
 
@@ -120,16 +120,6 @@ Le projet associe un **front-end React / TypeScript** et une **API Python** avec
 - Changement de mot de passe et option d'authentification à deux facteurs
 - Préférences de notifications : rappels de rendez-vous, alertes de stock, résultats de laboratoire, rapports financiers
 
-## Sécurité et gestion des rôles
-
-L'accès à l'application repose sur une authentification par **jeton JWT (JSON Web Token)** :
-
-1. À la connexion, le serveur génère un jeton qui agit comme un **badge d'accès virtuel**.
-2. Ce jeton contient le **rôle** de l'utilisateur : **Admin**, **Médecin** ou **Réceptionniste**.
-3. À chaque requête, le serveur lit le jeton et vérifie le rôle avant de répondre.
-4. Si un utilisateur n'a pas le droit d'accéder à une ressource, l'accès est bloqué avec une **erreur 403 (Accès refusé)**.
-
-**Exemple :** si une réceptionniste tente d'ouvrir un dossier médical privé, le serveur lit son jeton, voit son rôle et refuse l'accès.
 
 ## Technologies
 
@@ -138,7 +128,6 @@ L'accès à l'application repose sur une authentification par **jeton JWT (JSON 
 | Front-end | React, TypeScript, Tailwind CSS |
 | Back-end | Python |
 | Base de données | MongoDB (NoSQL) |
-| Authentification | JWT et gestion des rôles (Admin, Médecin, Réceptionniste) |
 
 ## Ce que ce projet m'a permis de pratiquer
 
